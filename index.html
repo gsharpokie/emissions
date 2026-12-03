@@ -103,16 +103,23 @@ footer { font-size: .85rem; color: var(--muted); }
 
 /* Main landmark for screen readers; keeps the same spacing as before. */
 .wrap-main { display: grid; gap: inherit; min-width: 0; }
+
+/* accessibility helpers */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 10000; padding: .55rem .9rem; background: #111; color: #fff; border-radius: 6px; font-weight: 600; text-decoration: none; outline: 3px solid #fff; outline-offset: 0; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap">
   <header>
     <div class="kicker">By Gwen Sharp · <a href="https://x.com/gsharpokie">@gsharpokie</a></div>
     <h1>Who Emits the Carbon?</h1>
     <p class="lede">Which countries put the most carbon dioxide into the air? Does the answer change if you count per person, or add up history? And can a country’s economy grow while its emissions shrink? Make nine guesses, then see what the data show.</p>
   </header>
-  <main class="wrap-main">
+  <main id="main" class="wrap-main" tabindex="-1">
 
   <section class="card" id="quiz" aria-live="polite">
     <div class="meta"><span id="counter"></span><button class="linkish" id="skip">Skip to all the answers</button></div>
